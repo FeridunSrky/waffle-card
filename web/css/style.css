@@ -306,6 +306,9 @@ dialog form { display: grid; gap: 1.25rem; padding: 1.5rem; }
     font-weight: 600;
 }
 
+/* Bardak fotoğrafta solda duruyor. */
+img[src*="bardak"] { object-position: 0 50%; }
+
 .model:hover { border-color: var(--kirmizi); }
 .model img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 0.75rem; object-fit: cover; }
 
