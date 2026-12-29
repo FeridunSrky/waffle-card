@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waffle Kart: Giriş</title>
+    <link rel="icon" href="img/bardak.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="giris">
+    <main class="bolum">
+        <img src="img/kase.svg" alt="" width="96" height="96">
+        <h1>Waffle Kart</h1>
+        <form id="girisForm">
+            <label>Kullanıcı adı
+                <input name="kullaniciAdi" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <label>Şifre
+                <input name="sifre" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="btn btn-ana">Giriş yap</button>
+            <p id="hata" class="form-hata" role="alert" hidden></p>
+        </form>
+    </main>
+    <script src="js/vendor/supabase-2.121.0.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
