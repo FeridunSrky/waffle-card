@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Canser Coffee Waffle Kart</title>
+    <link rel="icon" href="img/ikon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body hidden>
+    <header>
+        <div class="ust">
+        <strong class="logo">Canser Coffee</strong>
+        <nav>
+            <button type="button" class="btn" id="menu-kampanya">Waffle kampanyası</button>
+            <button type="button" class="btn" id="menu-musteriler">Müşteriler</button>
+        </nav>
+        <button type="button" id="cikis" class="btn btn-sade">Çıkış</button>
+        </div>
+    </header>
+
+    <main id="kampanya">
+        <section class="bolum">
+            <form id="aramaForm" role="search">
+                <label for="kartArama">Müşteri ara</label>
+                <div class="satir">
+                    <input id="kartArama" type="search" autocomplete="off" placeholder="ID veya isim yazın">
+                    <button class="btn btn-ana">Kartı getir</button>
+                </div>
+            </form>
+            <ul id="kartSonuc" class="liste" aria-live="polite"></ul>
+        </section>
+
+        <section id="kart" class="bolum" hidden>
+            <div class="kart-baslik">
+                <h1 id="kartAd"></h1>
+                <p>ID <strong id="kartId"></strong></p>
+                <p id="kartGecmis"></p>
+            </div>
+            <ol id="kutular"></ol>
+            <div id="bedava" aria-live="polite">
+                <div id="bedavaCubuk" aria-hidden="true"></div>
+                <p id="bedavaMetin"></p>
+                <button type="button" id="bedavaDugme" class="btn btn-ana">Bedava waffle ver</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="musteriler" hidden>
+        <section class="bolum">
+            <h1>Yeni müşteri</h1>
+            <form id="ekleForm">
+                <label>Ad <input name="ad" autocomplete="off" maxlength="60" pattern=".*\S.*" required></label>
+                <label>Soyad <input name="soyad" autocomplete="off" maxlength="60" pattern=".*\S.*" required></label>
+                <label>Telefon <input name="telefon" type="tel" autocomplete="off" placeholder="05xx xxx xx xx" required></label>
+                <button class="btn btn-ana">Müşteri ekle</button>
+            </form>
+            <div id="yeni" aria-live="polite" hidden>
+                <p><span id="yeniAd"></span> eklendi. Müşteri ID:</p>
+                <strong id="yeniId"></strong>
+                <div id="yeniKart"></div>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <h1>Kayıtlı müşteriler</h1>
+            <label for="listeArama">ID veya isimle ara</label>
+            <input id="listeArama" type="search" autocomplete="off">
+            <ul id="liste" class="liste"></ul>
+        </section>
+    </main>
+
+    <dialog id="modelPencere" aria-labelledby="modelBaslik">
+        <form method="dialog">
+            <h2 id="modelBaslik"></h2>
+            <div id="modeller"></div>
+            <button class="btn btn-sade" value="">Vazgeç</button>
+        </form>
+    </dialog>
+
+    <dialog id="onayPencere" aria-labelledby="onayBaslik">
+        <form method="dialog">
+            <h2 id="onayBaslik"></h2>
+            <p id="onayMetin"></p>
+            <div class="satir sag">
+                <button class="btn btn-sade" value="">Vazgeç</button>
+                <button id="onayDugme" class="btn btn-sil" value="evet"></button>
+            </div>
+        </form>
+    </dialog>
+
+    <p id="bildirim" role="status" hidden></p>
+
+    <script src="js/vendor/supabase-2.121.0.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>
