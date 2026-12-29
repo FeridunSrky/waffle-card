@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Waffle Kart: Kasiyer paneli</title>
-    <link rel="icon" href="img/bardak.svg">
+    <title>Canser Coffee Waffle Kart</title>
+    <link rel="icon" href="img/ikon.svg">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body hidden>
     <header>
-        <strong class="logo">Waffle Kart</strong>
+        <div class="ust">
+        <strong class="logo">Canser Coffee</strong>
         <nav>
-            <button type="button" id="menu-kampanya">Waffle kampanyası</button>
-            <button type="button" id="menu-musteriler">Müşteriler</button>
+            <button type="button" class="btn" id="menu-kampanya">Waffle kampanyası</button>
+            <button type="button" class="btn" id="menu-musteriler">Müşteriler</button>
         </nav>
-        <button type="button" id="cikis" class="btn">Çıkış</button>
+        <button type="button" id="cikis" class="btn btn-sade">Çıkış</button>
+        </div>
     </header>
 
     <main id="kampanya">
@@ -33,10 +35,11 @@
             <div class="kart-baslik">
                 <h1 id="kartAd"></h1>
                 <p>ID <strong id="kartId"></strong></p>
-                <p id="kartGecmis" class="soluk"></p>
+                <p id="kartGecmis"></p>
             </div>
             <ol id="kutular"></ol>
             <div id="bedava" aria-live="polite">
+                <div id="bedavaCubuk" aria-hidden="true"></div>
                 <p id="bedavaMetin"></p>
                 <button type="button" id="bedavaDugme" class="btn btn-ana">Bedava waffle ver</button>
             </div>
@@ -71,7 +74,7 @@
         <form method="dialog">
             <h2 id="modelBaslik"></h2>
             <div id="modeller"></div>
-            <button class="btn" value="">Vazgeç</button>
+            <button class="btn btn-sade" value="">Vazgeç</button>
         </form>
     </dialog>
 
@@ -80,7 +83,7 @@
             <h2 id="onayBaslik"></h2>
             <p id="onayMetin"></p>
             <div class="satir sag">
-                <button class="btn" value="">Vazgeç</button>
+                <button class="btn btn-sade" value="">Vazgeç</button>
                 <button id="onayDugme" class="btn btn-sil" value="evet"></button>
             </div>
         </form>

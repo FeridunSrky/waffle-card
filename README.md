@@ -22,3 +22,5 @@ Kafe için "6 waffle alana 7. bedava" kampanya paneli.
 ## Waffle fotoğraflarını değiştirmek
 
 Fotoğraflar `web/img/` klasörüne konur ve `web/js/panel.js` dosyasının başındaki `MODELLER` listesinde dosya adları güncellenir.
+
+Şimdiki fotoğraflar Pixabay'den: [bardak](https://pixabay.com/photos/sundae-strawberry-waffle-ice-cream-3998097/), [kase](https://pixabay.com/photos/waffles-strawberries-pastries-cakes-8046388/), [çubuk](https://pixabay.com/photos/ice-cold-food-tasty-sweet-bakery-7565996/).

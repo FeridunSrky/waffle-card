@@ -1,7 +1,7 @@
 const MODELLER = {
-    BARDAK: { ad: "Bardak waffle", foto: "img/bardak.svg" },
-    KASE: { ad: "Kase waffle", foto: "img/kase.svg" },
-    CUBUK: { ad: "Çubuk waffle", foto: "img/cubuk.svg" }
+    BARDAK: { ad: "Bardak waffle", foto: "img/bardak.webp" },
+    KASE: { ad: "Kase waffle", foto: "img/kase.webp" },
+    CUBUK: { ad: "Çubuk waffle", foto: "img/cubuk.webp" }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -50,9 +50,14 @@ async function calistir(is) {
 }
 
 // Pencereyi açar, seçilen düğmenin değerini döndürür. Vazgeçilirse "" döner.
+// Pencere dokunulan düğmenin olduğu yerden büyür ve oraya kapanır.
 function pencereAc(pencere) {
+    const kaynak = document.activeElement.getBoundingClientRect();
     pencere.returnValue = "";
     pencere.showModal();
+    pencere.style.transformOrigin =
+        `${kaynak.x + kaynak.width / 2 - (innerWidth - pencere.offsetWidth) / 2}px ` +
+        `${kaynak.y + kaynak.height / 2 - (innerHeight - pencere.offsetHeight) / 2}px`;
     return new Promise((coz) => {
         pencere.addEventListener("close", () => coz(pencere.returnValue), { once: true });
     });
@@ -164,11 +169,11 @@ async function kartYenile() {
     kartCiz(await API.kart(aktifKart.id));
 }
 
-function kutuCiz(no, waffle) {
+function kutuCiz(no, waffle, yeniDolan) {
+    const numara = el("span", { className: "kutu-no", textContent: no });
     if (!waffle) {
         const bos = el("button", { type: "button", className: "kutu" },
-            el("span", { className: "kutu-no", textContent: no }),
-            el("span", { className: "kutu-ekle", textContent: "Waffle ekle" }));
+            numara, el("span", { textContent: "Waffle ekle" }));
         bos.addEventListener("click", () => kutuDoldur(no));
         return el("li", {}, bos);
     }
@@ -176,16 +181,17 @@ function kutuCiz(no, waffle) {
     const sil = el("button", { type: "button", className: "btn btn-sil", textContent: "Sil" });
     sil.setAttribute("aria-label", `${no}. kutuyu sil`);
     sil.addEventListener("click", () => kutuSil(no, waffle));
-    return el("li", {},
-        el("div", { className: "kutu dolu" },
-            el("span", { className: "kutu-no", textContent: no }),
-            el("img", { src: model.foto, alt: "" }),
-            el("span", { className: "kutu-ad", textContent: model.ad })),
-        el("time", { dateTime: waffle.eklenme_tarihi, textContent: tarihYaz(waffle.eklenme_tarihi) }),
-        sil);
+    return el("li", { className: yeniDolan ? "yeni-dolan" : "" },
+        el("img", { src: model.foto, alt: "" }),
+        numara,
+        el("div", { className: "kutu-bilgi" },
+            el("strong", { textContent: model.ad }),
+            el("time", { dateTime: waffle.eklenme_tarihi, textContent: tarihYaz(waffle.eklenme_tarihi) }),
+            sil));
 }
 
 function kartCiz(kart) {
+    const onceki = aktifKart?.id === kart.id ? aktifKart.waffleler.map((w) => w.id) : null;
     aktifKart = kart;
     const dolu = kart.waffleler.length;
     $("kartAd").textContent = `${kart.ad} ${kart.soyad}`;
@@ -193,8 +199,12 @@ function kartCiz(kart) {
     $("kartGecmis").textContent = kart.bedavalar.length
         ? `Bugüne kadar ${kart.bedavalar.length} bedava waffle aldı.`
         : "";
-    $("kutular").replaceChildren(...[1, 2, 3, 4, 5, 6].map((no) =>
-        kutuCiz(no, kart.waffleler.find((w) => w.kutu === no))));
+    $("kutular").replaceChildren(...[1, 2, 3, 4, 5, 6].map((no) => {
+        const waffle = kart.waffleler.find((w) => w.kutu === no);
+        return kutuCiz(no, waffle, waffle && onceki && !onceki.includes(waffle.id));
+    }));
+    $("bedavaCubuk").replaceChildren(...[1, 2, 3, 4, 5, 6].map((n) =>
+        el("span", { className: n <= dolu ? "dolu" : "" })));
 
     const hak = dolu === 6;
     $("bedava").classList.toggle("hak", hak);

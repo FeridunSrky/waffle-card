@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Waffle Kart: Giriş</title>
-    <link rel="icon" href="img/bardak.svg">
+    <title>Canser Coffee Waffle Kart: Giriş</title>
+    <link rel="icon" href="img/ikon.svg">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="giris">
     <main class="bolum">
-        <img src="img/kase.svg" alt="" width="96" height="96">
-        <h1>Waffle Kart</h1>
+        <img src="img/kase.webp" alt="" width="640" height="480">
+        <div class="giris-ic">
+        <h1 class="logo">Canser Coffee</h1>
+        <p>Waffle kartı kasiyer girişi</p>
         <form id="girisForm">
             <label>Kullanıcı adı veya e-posta
                 <input name="kullaniciAdi" autocomplete="username" autocapitalize="none" spellcheck="false" required>
@@ -21,6 +23,7 @@
             <button class="btn btn-ana">Giriş yap</button>
             <p id="hata" class="form-hata" role="alert" hidden></p>
         </form>
+        </div>
     </main>
     <script src="js/vendor/supabase-2.121.0.js"></script>
     <script src="js/config.js"></script>
