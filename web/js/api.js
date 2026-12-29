@@ -24,8 +24,9 @@ const API = {
     },
 
     async giris(kullaniciAdi, sifre) {
+        const ad = kullaniciAdi.toLowerCase();
         const { error } = await db.auth.signInWithPassword({
-            email: kullaniciAdi.toLowerCase() + AYAR.hesapUzantisi,
+            email: ad.includes("@") ? ad : ad + AYAR.hesapUzantisi,
             password: sifre
         });
         if (!error) return;

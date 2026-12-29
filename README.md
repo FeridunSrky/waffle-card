@@ -9,7 +9,7 @@ Kafe için "6 waffle alana 7. bedava" kampanya paneli.
 ## Kasiyer hesabı eklemek
 
 1. Supabase panelinde **Authentication > Users > Add user > Create new user** açılır.
-2. E-posta olarak `kullaniciadi@waffle.invalid` (örneğin `kasa@waffle.invalid`) ve güçlü bir şifre yazılır, **Auto Confirm User** işaretlenir. Kasiyer giriş ekranında yalnızca `kasa` yazar.
+2. E-posta olarak `kullaniciadi@waffle.invalid` (örneğin `kasa@waffle.invalid`) ve güçlü bir şifre yazılır, **Auto Confirm User** işaretlenir. Kasiyer giriş ekranında yalnızca `kasa` yazar. Gerçek bir e-posta da kullanılabilir; o zaman girişte e-postanın tamamı yazılır.
 3. **SQL Editor** içinde hesaba yetki verilir:
 
    ```sql

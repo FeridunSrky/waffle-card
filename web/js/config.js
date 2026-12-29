@@ -3,6 +3,6 @@
 const AYAR = {
     supabaseUrl: "https://sooempavyqmqqudieqfk.supabase.co",
     supabaseAnahtar: "sb_publishable_BzM-usVKxUWIYNyXfLIJCw_Gbo-sbL7",
-    // Kasiyer yalnızca kullanıcı adını yazar, Supabase hesabı bu uzantıyla aranır.
+    // Girişte @ içermeyen bir kullanıcı adı yazılırsa sonuna bu eklenir. E-posta olduğu gibi kullanılır.
     hesapUzantisi: "@waffle.invalid"
 };
